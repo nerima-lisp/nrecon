@@ -1,0 +1,9 @@
+#+TITLE: nrecon
+#+DESCRIPTION: Core of nrecon, an authorized security testing toolkit
+#+SITE_URL: https://nerima-lisp.github.io/nrecon/
+#+REPO_URL: https://github.com/nerima-lisp/nrecon
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Reference
+  - [[file:src/reference/api.org][Core API]]

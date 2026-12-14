@@ -6,18 +6,7 @@
   (asdf:initialize-source-registry
    `(:source-registry (:directory ,root) :inherit-configuration))
   (handler-case
-      (progn
-        (asdf:test-system "nrecon/core")
-        (uiop:symbol-call :cl-weave :clear-tests)
-        (asdf:test-system "nrecon/wire")
-        (uiop:symbol-call :cl-weave :clear-tests)
-        (asdf:test-system "nrecon/fuzz")
-        (uiop:symbol-call :cl-weave :clear-tests)
-        (asdf:test-system "nrecon/net")
-        (uiop:symbol-call :cl-weave :clear-tests)
-        (asdf:test-system "nrecon/attack")
-        (uiop:symbol-call :cl-weave :clear-tests)
-        (asdf:test-system "nrecon/cli"))
+      (asdf:test-system "nrecon")
     (error (condition)
       (format *error-output* "~&nrecon tests failed: ~A~%" condition)
       (finish-output *error-output*)

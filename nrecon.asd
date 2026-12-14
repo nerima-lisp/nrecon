@@ -1,4 +1,15 @@
-(asdf:defsystem "nrecon" :description "Top-level parent system for nrecon subsystems" :components ())
+(asdf:defsystem "nrecon" :description "Top-level parent system for nrecon subsystems" :components ()
+  :in-order-to ((asdf:test-op (asdf:test-op "nrecon/test"))))
+
+(asdf:defsystem "nrecon/test"
+  :depends-on ("cl-weave")
+  :perform (asdf:test-op (operation system)
+    (declare (ignore operation system))
+    (loop for name in (list "nrecon/core" "nrecon/wire" "nrecon/fuzz"
+                           "nrecon/net" "nrecon/attack" "nrecon/cli")
+          for first = t then nil
+          do (unless first (uiop:symbol-call :cl-weave :clear-tests))
+             (asdf:test-system name))))
 (asdf:defsystem "nrecon/core"
   :description "Core pipeline, module registry, and authorization policy for nrecon"
   :version "0.1.0"

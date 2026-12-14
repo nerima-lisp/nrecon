@@ -1,0 +1,8 @@
+#+TITLE: Core API
+=define-module= declares a module with capability and option lists and a runner function. =find-module= returns a module or nil; =list-modules= returns modules in name order. Module records expose =module-name=, =module-capabilities=, =module-options=, and =module-run=.
+
+=make-cps-pipeline= creates a sequential dataflow pipeline. =run-cps-pipeline= accepts a pipeline, input, context, and terminal continuation. Each stage accepts input and context and returns a value or promise. The terminal continuation accepts value and context and also returns a value or promise.
+
+=make-job= accepts =:id=, =:target=, and =:options=. =make-result= accepts =:job-id=, =:status=, =:value=, and =:metadata=.
+
+=make-authorization-policy= accepts =:actions=, =:allowlist=, and =:lab-only-p=. =make-authorization-target= accepts =:host= and =:lab-p=. =authorize-action= returns a decision, accessible through =authorization-decision-allowed-p= and =authorization-decision-reason=. The allowlist and action scope must match; lab-only mode also requires the caller's explicit lab marker.

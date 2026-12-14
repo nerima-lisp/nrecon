@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.6.1";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,7 +26,7 @@
     };
 
     cl-cli = {
-      url = "github:nerima-lisp/cl-cli/v1.4.0";
+      url = "github:nerima-lisp/cl-cli/v1.5.0";
       flake = false;
     };
 
@@ -63,12 +69,12 @@
     };
 
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-json-kit = {
-      url = "github:nerima-lisp/cl-json-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-json-kit/v1.3.0";
       flake = false;
     };
 
@@ -88,7 +94,7 @@
     };
 
     cl-pcap-kit = {
-      url = "github:nerima-lisp/cl-pcap-kit";
+      url = "github:nerima-lisp/cl-pcap-kit/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-cffi-kit.follows = "cl-cffi-kit";
     };
@@ -99,6 +105,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-dataflow-kit,
       cl-concurrent-kit,
       cl-cli,
@@ -129,6 +136,8 @@
       pname = "nrecon";
       asd = ./nrecon.asd;
       root = ./.;
+      docs.root = ./docs;
+      docs.orgsite = orgsite;
       sourceInclude = [ ./src/net/fixtures/discovery.pcap ];
       lispSystem = "nrecon/wire";
       executable = {
@@ -191,7 +200,7 @@
           jsonKit = ctx.cl.fromNixpkgsLisp {
             drv = ctx.pkgs.sbcl.buildASDFSystem {
               pname = "cl-json-kit";
-              version = "1.0.0";
+              version = "1.3.0";
               src = cl-json-kit;
               systems = [ "cl-json-kit" ];
             };
@@ -231,6 +240,22 @@
 
       packageArgs = ctx: {
         nativeLibraries = [ ctx.pkgs.libpcap ];
+        nativeBuildInputs = [ ctx.pkgs.pkg-config ];
+        buildInputs = [ ctx.pkgs.libpcap ];
+      };
+
+      overrideOutputs = ctx: {
+        apps.test = {
+          type = "app";
+          program = ctx.pkgs.lib.getExe (ctx.pkgs.writeShellApplication {
+            name = "nrecon-test";
+            runtimeInputs = [ ctx.pkgs.pkg-config ctx.pkgs.stdenv.cc ];
+            text = ''
+              export PKG_CONFIG_PATH="${ctx.pkgs.lib.getDev ctx.pkgs.libpcap}/lib/pkgconfig"
+              exec ${ctx.generated.apps.test.program} "$@"
+            '';
+          });
+        };
       };
 
       meta = {

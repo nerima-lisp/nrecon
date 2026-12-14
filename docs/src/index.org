@@ -1,0 +1,4 @@
+#+TITLE: nrecon
+nrecon provides Common Lisp modules, dataflow pipelines, job and result records, and authorization decisions for security testing.
+
+See [[file:getting-started.org][Getting Started]] for the development environment and [[file:reference/api.org][Core API]] for the interfaces.

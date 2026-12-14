@@ -1,0 +1,15 @@
+#+TITLE: Getting Started
+Nix with flakes enabled provides the dependencies. Enter the development shell and load the core system in SBCL:
+
+#+begin_src sh
+nix develop
+sbcl
+#+end_src
+
+#+begin_src lisp
+(require "asdf")
+(asdf:load-system "nrecon/core")
+(use-package "NRECON.CORE")
+#+end_src
+
+Run the tests with =nix run .#test= and the flake checks with =nix flake check=.
