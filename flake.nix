@@ -21,7 +21,7 @@
     };
 
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,8 +49,18 @@
       flake = false;
     };
 
+    cl-hpack-codec-kit = {
+      url = "github:nerima-lisp/cl-hpack-codec-kit/v1.1.2";
+      flake = false;
+    };
+
+    cl-http-message-kit = {
+      url = "github:nerima-lisp/cl-http-message-kit/v2.0.1";
+      flake = false;
+    };
+
     cl-http-kit = {
-      url = "github:nerima-lisp/cl-http-kit/v0.4.0";
+      url = "github:nerima-lisp/cl-http-kit/v0.6.0";
       flake = false;
     };
 
@@ -114,6 +124,8 @@
       cl-date-kit,
       cl-boundary-kit,
       cl-deflate-kit,
+      cl-hpack-codec-kit,
+      cl-http-message-kit,
       cl-http-kit,
       cl-parser-kit,
       cl-log-kit,
@@ -167,6 +179,17 @@
             version = forge.fromAsdSystem "${cl-parser-kit}/cl-parser-kit.asd";
             src = cl-parser-kit;
           };
+          hpackKit = forge.lispDerivation {
+            lispSystem = "cl-hpack-codec-kit";
+            version = forge.fromAsdSystem (cl-hpack-codec-kit + "/cl-hpack-codec-kit.asd");
+            src = cl-hpack-codec-kit;
+          };
+          httpMessageKit = forge.lispDerivation {
+            lispSystem = "cl-http-message-kit";
+            version = forge.fromAsdSystem (cl-http-message-kit + "/cl-http-message-kit.asd");
+            src = cl-http-message-kit;
+            lispDependencies = [ hpackKit ];
+          };
           httpClient = forge.lispDerivation {
             pname = "cl-http-kit";
             lispSystem = "cl-http-kit/client";
@@ -175,6 +198,7 @@
             lispDependencies = [
               codecKit
               deflateKit
+              httpMessageKit
             ];
           };
           regexKit = forge.lispDerivation {
