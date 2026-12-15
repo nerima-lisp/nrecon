@@ -104,7 +104,7 @@
     };
 
     cl-pcap-kit = {
-      url = "github:nerima-lisp/cl-pcap-kit/v0.1.0";
+      url = "github:nerima-lisp/cl-pcap-kit/73a2be346eef85a2b0c3bb2a123355aacd676305";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-cffi-kit.follows = "cl-cffi-kit";
     };
@@ -263,7 +263,7 @@
       ];
 
       packageArgs = ctx: {
-        nativeLibraries = [ ctx.pkgs.libpcap ];
+        nativeLibraries = [ ctx.pkgs.libpcap.lib ];
         nativeBuildInputs = [ ctx.pkgs.pkg-config ];
         buildInputs = [ ctx.pkgs.libpcap ];
       };
